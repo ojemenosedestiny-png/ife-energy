@@ -203,9 +203,6 @@ export default function ScrollHero() {
         {/* Scenes 1–2: the solar home under a blue sky */}
         <div className={`sh-world absolute inset-0 will-change-transform transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}>
           <Sky />
-          {/* Morning: sun flare and slow light rays from the top right */}
-          <div aria-hidden className="sh-day sh-sunflare pointer-events-none absolute -right-[15%] -top-[25%] h-[90vh] w-[90vh] rounded-full mix-blend-screen" />
-          <div aria-hidden className="sh-day sh-dayrays pointer-events-none absolute -right-[30%] -top-[40%] h-[140vh] w-[140vh] mix-blend-screen" />
           {/* Night: stars over the sky */}
           <div aria-hidden className="sh-night sh-stars pointer-events-none absolute inset-x-0 top-0 h-[45%]" />
           <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:inset-y-0 md:left-auto md:right-[4%] md:aspect-[640/1138] md:h-full lg:right-[8%]">
@@ -244,7 +241,7 @@ export default function ScrollHero() {
             />
           </div>
           {/* shade behind the headline */}
-          <div aria-hidden className="sh-shade absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_30_88/0.72),rgb(5_30_88/0.4)_45%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(5_30_88/0.8),rgb(5_30_88/0.5)_38%,transparent_62%)]" />
+          <div aria-hidden className="sh-shade absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_30_88/0.72),rgb(5_30_88/0.4)_45%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(5_30_88/0.72),rgb(5_30_88/0.35)_34%,transparent_52%)]" />
         </div>
 
         {/* Black studio */}

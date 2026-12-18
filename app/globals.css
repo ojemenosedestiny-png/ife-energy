@@ -257,13 +257,12 @@
     mask-composite: intersect;
   }
 }
-.sky-photo { animation: sky-drift 70s ease-in-out infinite alternate; will-change: transform; transition: filter 1.2s ease; }
+.sky-photo { animation: sky-drift 70s ease-in-out infinite alternate; will-change: transform; transition: opacity 1.2s ease; }
 @keyframes sky-drift {
   from { transform: scale(1.02) translateX(-2.5%); }
   to { transform: scale(1.08) translateX(2.5%); }
 }
-[data-mode="day"] .sky-photo { filter: brightness(1.02); }
-[data-mode="night"] .sky-photo { filter: brightness(0.6) saturate(0.7) hue-rotate(12deg); }
+.sky-night { filter: brightness(0.6) saturate(0.7) hue-rotate(12deg); }
 .sh-moon {
   background: radial-gradient(circle at 35% 35%, #fffbea, #f1e7c4 55%, #d9cd9f);
   box-shadow: 0 0 40px 12px rgb(255 245 210 / 0.25), 0 0 120px 40px rgb(160 190 255 / 0.15);
