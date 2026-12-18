@@ -207,23 +207,23 @@ export default function ScrollHero() {
           <div aria-hidden className="sh-night sh-stars pointer-events-none absolute inset-x-0 top-0 h-[45%]" />
           {/* Desktop: the photo's land, continued to both edges below the horizon */}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-[42%] hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%)] md:block">
-            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,#8a9a86,#62724f_22%,#4d5e3f_55%,#2f3b2b)]" />
+            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,#b9c6b4,#9aab84_22%,#82956a_55%,#6a7b53)]" />
             <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,#141f33,#0d1524_30%,#070b14)]" />
           </div>
           {/* Morning: the sun rises where the moon hangs at night; replays each time Morning is chosen */}
-          <div aria-hidden className="sh-day pointer-events-none absolute left-[82%] top-[42%] h-0 w-0 mix-blend-screen md:left-[calc(50%+11.5svh)] md:top-[20.6%]">
+          <div aria-hidden className="sh-day pointer-events-none absolute left-[82%] top-[42%] h-0 w-0 mix-blend-screen md:left-[calc(50%+14.4svh)] md:top-[8.8%]">
             <div key={mode} className="sh-sunrise absolute left-0 top-0">
               <div className="sh-sunbody relative h-[56vw] w-[56vw] md:h-[42vh] md:w-[42vh]" />
             </div>
           </div>
-          <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-[calc(50%-25.69svh)] md:right-auto md:top-[8%] md:h-[92svh] md:w-[51.37svh]">
+          <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-[calc(50%-32.1svh)] md:right-auto md:top-[-7%] md:h-[115svh] md:w-[64.2svh]">
             {/* The same home by day and by night */}
             <Image
               src="/images/house-day-v2.webp"
               alt="A timber home with solar panels on its roof under a bright blue sky, mountains behind"
               fill
               priority
-              sizes="(min-width: 768px) 52vh, 100vw"
+              sizes="(min-width: 768px) 66vh, 100vw"
               className="sh-day object-cover sh-photo-mask"
             />
             <Image
@@ -231,7 +231,7 @@ export default function ScrollHero() {
               alt="The same timber home at night under the moon and stars, warm light in every window"
               fill
               priority
-              sizes="(min-width: 768px) 52vh, 100vw"
+              sizes="(min-width: 768px) 66vh, 100vw"
               className="sh-night object-cover sh-photo-mask"
             />
             {/* Morning: a light band sweeping across the charging panels */}
@@ -260,7 +260,7 @@ export default function ScrollHero() {
           <div aria-hidden className="sh-shade absolute inset-0">
             <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_30_88/0.72),rgb(5_30_88/0.4)_45%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(5_30_88/0.72),rgb(5_30_88/0.35)_30%,transparent_42%)]" />
             {/* Morning: a bright haze behind the navy headline */}
-            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.85),rgb(238_246_255/0.6)_44%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(255_255_255/0.8),rgb(236_245_255/0.5)_28%,transparent_42%)]" />
+            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.85),rgb(238_246_255/0.6)_44%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(255_255_255/0.62),rgb(236_245_255/0.3)_26%,transparent_38%)]" />
           </div>
         </div>
 

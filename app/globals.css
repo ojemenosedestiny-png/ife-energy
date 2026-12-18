@@ -251,9 +251,9 @@
 }
 @media (min-width: 768px) {
   .sh-photo-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent), linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent), linear-gradient(to bottom, transparent, black 5%, black 100%);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent), linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent), linear-gradient(to bottom, transparent, black 5%, black 100%);
     mask-composite: intersect;
   }
 }
