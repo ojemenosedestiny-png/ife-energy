@@ -3,11 +3,20 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import CategoryArt from "@/components/CategoryArt";
 import { SearchIcon, WhatsAppGlyph } from "@/components/Icons";
 import { categories, products, whatsappLink } from "@/lib/site";
 import { btnWhatsApp, card } from "@/lib/ui";
+
+/** Reads ?category= and ?q= so the page itself can stay static. */
+export function ShopFromParams() {
+  const sp = useSearchParams();
+  const category = sp.get("category") ?? "";
+  const q = sp.get("q") ?? "";
+  return <ShopView key={`${category}|${q}`} initialCategory={category} initialQuery={q} />;
+}
 
 type Sort = "featured" | "name" | "price-asc" | "price-desc";
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PageHero } from "@/components/ui";
-import ShopView from "./ShopView";
+import ShopView, { ShopFromParams } from "./ShopView";
 
 export const metadata: Metadata = {
   title: "Shop Solar Power Stations, Panels & Batteries",
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/shop" },
 };
 
-export default async function ShopPage({ searchParams }: { searchParams: Promise<{ category?: string; q?: string }> }) {
-  const { category = "", q = "" } = await searchParams;
+// Static page (cached on Vercel's edge); the category and search are read in the browser.
+export default function ShopPage() {
   return (
     <>
       <PageHero
@@ -20,7 +21,9 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         title={<>Clean power, <span className="text-sun">ready to ship.</span></>}
         sub="Power stations, panels and batteries, designed and tested by our engineers. Delivered across Nigeria, installed by our own team."
       />
-      <ShopView key={`${category}|${q}`} initialCategory={category} initialQuery={q} />
+      <Suspense fallback={<ShopView initialCategory="" initialQuery="" />}>
+        <ShopFromParams />
+      </Suspense>
     </>
   );
 }
