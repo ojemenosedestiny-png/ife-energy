@@ -244,7 +244,7 @@ export default function ScrollHero() {
             />
           </div>
           {/* shade behind the headline */}
-          <div aria-hidden className="sh-shade absolute inset-0 bg-[linear-gradient(to_bottom,rgb(4_24_70/0.6),rgb(4_24_70/0.3)_45%,transparent_62%)] md:bg-[linear-gradient(to_right,rgb(4_24_70/0.55),rgb(4_24_70/0.25)_40%,transparent_62%)]" />
+          <div aria-hidden className="sh-shade absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_30_88/0.72),rgb(5_30_88/0.4)_45%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(5_30_88/0.8),rgb(5_30_88/0.5)_38%,transparent_62%)]" />
         </div>
 
         {/* Black studio */}
