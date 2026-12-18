@@ -251,10 +251,9 @@
 }
 @media (min-width: 768px) {
   .sh-photo-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 14%), linear-gradient(to bottom, transparent, black 5%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, black 14%), linear-gradient(to bottom, transparent, black 5%);
-    mask-composite: intersect;
+    /* desktop: the photo is full-bleed, no fade */
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 .sky-photo { animation: sky-drift 70s ease-in-out infinite alternate; will-change: transform; transition: opacity 1.2s ease; }
@@ -320,10 +319,3 @@
 /* Night: a clear, starry sky to match the hero photo */
 [data-mode="night"] .sky-night { opacity: 0.3; }
 
-/* Morning rooftop photo: a shorter fade on its left edge so the rising sun stays visible */
-@media (min-width: 768px) {
-  .sh-photo-day .sh-photo-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 7%);
-    mask-image: linear-gradient(to right, transparent, black 7%);
-  }
-}

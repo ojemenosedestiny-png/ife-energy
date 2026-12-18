@@ -15,11 +15,9 @@ gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-/** Hero photos and the centre of their roof panels, as fractions of the image. */
-const PHOTO = { w: 736, h: 1318 }; // night: the cabin under the moon
-const PANELS = { fx: 0.605, fy: 0.529 };
-const PHOTO_DAY = { w: 1200, h: 1500 }; // morning: the rooftop array and the sun's path
-const PANELS_DAY = { fx: 0.55, fy: 0.56 };
+/** Hero photo (the rooftop array, by day and by night) and the centre of its panels, as fractions of the image. */
+const PHOTO = { w: 1200, h: 1500 };
+const PANELS = { fx: 0.55, fy: 0.56 };
 
 /** Energy line path (scene 4), in a 1000×600 stage-covering viewBox. */
 const LINE = "M 1060 60 C 880 30, 780 230, 620 190 S 300 60, 190 230 S 250 330, 345 300";
@@ -65,16 +63,16 @@ export default function ScrollHero() {
         const bars = q(".sh-bar") as HTMLElement[];
         const m = isDesktop ? 1 : 0.5;
 
-        // Zoom origin = the roof panels of the photo on show, mapped through its object-cover fit.
+        // Zoom origin = the roof panels, mapped through the photo's object-cover fit
+        // (full-bleed on desktop, framed 40% down so the sky and the panels both show; mobile is centred).
+        const photo = q(".sh-photo")[0] as HTMLElement;
+        const posY = isDesktop ? 0.4 : 0.5;
         const setOrigin = () => {
-          const day = root.current?.dataset.mode === "day";
-          const photo = q(day ? ".sh-photo-day" : ".sh-photo")[0] as HTMLElement;
-          const P = day ? PHOTO_DAY : PHOTO, F = day ? PANELS_DAY : PANELS;
           const w = photo.offsetWidth, h = photo.offsetHeight;
-          const s = Math.max(w / P.w, h / P.h);
-          const ox = (w - P.w * s) / 2, oy = (h - P.h * s) / 2;
+          const s = Math.max(w / PHOTO.w, h / PHOTO.h);
+          const ox = (w - PHOTO.w * s) / 2, oy = (h - PHOTO.h * s) * posY;
           gsap.set(world, {
-            transformOrigin: `${photo.offsetLeft + ox + F.fx * P.w * s}px ${photo.offsetTop + oy + F.fy * P.h * s}px`,
+            transformOrigin: `${photo.offsetLeft + ox + PANELS.fx * PHOTO.w * s}px ${photo.offsetTop + oy + PANELS.fy * PHOTO.h * s}px`,
           });
         };
         setOrigin();
@@ -216,69 +214,39 @@ export default function ScrollHero() {
           <Sky />
           {/* Night: stars over the sky */}
           <div aria-hidden className="sh-night sh-stars pointer-events-none absolute inset-x-0 top-0 h-[45%]" />
-          {/* Desktop: the photo's land, continued to both edges below the horizon */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-[42%] hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%)] md:block">
-            <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,#141f33,#0d1524_30%,#070b14)]" />
-          </div>
-          {/* Morning: the rooftop photo's own sky and light, continued to the left edge */}
-          <div aria-hidden className="sh-day pointer-events-none absolute inset-0">
-            <Image src="/images/rooftop-fill.webp" alt="" fill sizes="10vw" className="object-fill" />
-          </div>
-          {/* Morning: rooftop array charging along the sun's path */}
-          <div className="sh-day sh-photo-day absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-auto md:right-0 md:top-[-8%] md:h-[115svh] md:w-[92svh]">
+          {/* The rooftop array, full-bleed on desktop: sunrise by day, moonlight by night */}
+          <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:inset-0">
             <Image
               src="/images/rooftop-day.webp"
               alt="Solar panels on a flat rooftop at sunrise, with the sun's path across the sky drawn above"
               fill
               priority
-              sizes="(min-width: 768px) 92vh, 100vw"
-              className="object-cover sh-photo-mask"
+              sizes="100vw"
+              className="sh-day object-cover sh-photo-mask md:object-[50%_40%]"
             />
-            {/* a light band sweeping across the charging panels */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute overflow-hidden mix-blend-screen [mask-image:radial-gradient(closest-side,black_55%,transparent)]"
-              style={{ left: `${PANELS_DAY.fx * 100 - 40}%`, top: `${PANELS_DAY.fy * 100 - 16}%`, width: "80%", height: "32%" }}
-            >
-              <span className="sh-panelsweep absolute inset-y-0 -left-1/2 w-1/3" />
-            </div>
-            <div
-              aria-hidden
-              className="sh-panelglow pointer-events-none absolute mix-blend-screen"
-              style={{
-                opacity: 0,
-                left: `${PANELS_DAY.fx * 100 - 40}%`,
-                top: `${PANELS_DAY.fy * 100 - 18}%`,
-                width: "80%",
-                height: "36%",
-                background: "radial-gradient(closest-side, rgb(255 184 0 / 0.5), rgb(255 106 0 / 0.16) 60%, transparent)",
-              }}
-            />
-          </div>
-          {/* Night: the cabin under the moon */}
-          <div className="sh-night sh-photo absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-auto md:right-0 md:top-[-12.6%] md:h-[128svh] md:w-[71.5svh]">
             <Image
-              src="/images/house-night.webp"
-              alt="A timber home at night under the moon and stars, solar panels on the roof and warm light in every window"
+              src="/images/rooftop-night-v2.webp"
+              alt="The same rooftop solar array at night under a crescent moon and stars"
               fill
               priority
-              sizes="(min-width: 768px) 72vh, 100vw"
-              className="object-cover sh-photo-mask"
-            />
-            {/* warm glow over the roof panels */}
-            <div
-              aria-hidden
-              className="sh-panelglow pointer-events-none absolute mix-blend-screen"
-              style={{
-                opacity: 0,
-                left: `${PANELS.fx * 100 - 28}%`,
-                top: `${PANELS.fy * 100 - 8}%`,
-                width: "56%",
-                height: "16%",
-                background: "radial-gradient(closest-side, rgb(255 184 0 / 0.55), rgb(255 106 0 / 0.18) 60%, transparent)",
-              }}
+              sizes="100vw"
+              className="sh-night object-cover sh-photo-mask md:object-[50%_40%]"
             />
           </div>
+          {/* Morning: a light band sweeping across the charging panels (desktop, where the photo's position is fixed) */}
+          <div
+            aria-hidden
+            className="sh-day pointer-events-none absolute hidden overflow-hidden mix-blend-screen [mask-image:radial-gradient(closest-side,black_55%,transparent)] md:block"
+            style={{ left: "16%", top: "30%", width: "78%", height: "62%" }}
+          >
+            <span className="sh-panelsweep absolute inset-y-0 -left-1/2 w-1/3" />
+          </div>
+          {/* warm glow over the roof panels (scroll) */}
+          <div
+            aria-hidden
+            className="sh-panelglow pointer-events-none absolute left-[10%] top-[55%] h-[45%] w-[80%] mix-blend-screen md:left-[18%] md:top-[28%] md:h-[64%] md:w-[74%]"
+            style={{ opacity: 0, background: "radial-gradient(closest-side, rgb(255 184 0 / 0.5), rgb(255 106 0 / 0.16) 60%, transparent)" }}
+          />
           {/* shade behind the headline */}
           <div aria-hidden className="sh-shade absolute inset-0">
             <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_30_88/0.72),rgb(5_30_88/0.4)_45%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(5_30_88/0.72),rgb(5_30_88/0.35)_30%,transparent_42%)]" />
