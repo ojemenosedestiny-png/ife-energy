@@ -297,3 +297,22 @@
   .sh-sunrise { animation: none; transform: translate(-50%, -50%); }
   .sh-sunbody, .sh-sunbody::after { animation: none; }
 }
+
+/* ---------- Morning hero: light and airy, navy type on a bright sky ---------- */
+.sh-s1 .sh-eyebrow, .sh-s1 .sh-h1, .sh-s1 .sh-accent, .sh-s1 .sh-lead, .sh-s1 .sh-hint,
+.sh-s1 .sh-toggle, .sh-s1 .sh-chip { transition: color .8s ease, background-color .8s ease, border-color .8s ease, text-shadow .8s ease; }
+[data-mode="day"] .sh-s1 { text-shadow: 0 1px 16px rgb(255 255 255 / 0.6); }
+[data-mode="day"] .sh-s1 .sh-eyebrow { color: #12408f; }
+[data-mode="day"] .sh-s1 .sh-h1 { color: var(--color-navy); }
+[data-mode="day"] .sh-s1 .sh-accent { color: var(--color-sun); }
+[data-mode="day"] .sh-s1 .sh-lead { color: rgb(11 37 69 / 0.86); }
+[data-mode="day"] .sh-s1 .sh-hint { color: rgb(11 37 69 / 0.62); }
+[data-mode="day"] .sh-s1 .sh-hint span { background: rgb(11 37 69 / 0.4); }
+[data-mode="day"] .sh-s1 .sh-ghost { border-color: var(--color-navy); color: var(--color-navy); background: rgb(255 255 255 / 0.55); text-shadow: none; }
+[data-mode="day"] .sh-s1 .sh-ghost:hover { background: var(--color-navy); color: #fff; }
+[data-mode="day"] .sh-s1 .sh-toggle { background: rgb(255 255 255 / 0.72); border-color: rgb(11 37 69 / 0.12); box-shadow: 0 8px 24px -14px rgb(11 37 69 / 0.45); }
+[data-mode="day"] .sh-s1 .sh-toggle button[aria-checked="false"] { color: rgb(11 37 69 / 0.7); }
+[data-mode="day"] .sh-s1 .sh-toggle, [data-mode="day"] .sh-s1 .sh-toggle button { text-shadow: none; }
+[data-mode="day"] .sh-s1 .sh-chip { background: rgb(255 255 255 / 0.72); border-color: rgb(11 37 69 / 0.12); color: var(--color-navy); text-shadow: none; box-shadow: 0 8px 24px -14px rgb(11 37 69 / 0.45); }
+[data-mode="day"] .sh-s1 .sh-batt { border-color: rgb(11 37 69 / 0.7); }
+[data-mode="day"] .sh-s1 .sh-batt::after { background: rgb(11 37 69 / 0.7); }
