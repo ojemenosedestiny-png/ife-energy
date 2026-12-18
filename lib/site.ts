@@ -6,13 +6,14 @@
 export const site = {
   name: "Ifé Energy",
   tagline: "Energy Always & Everywhere.",
-  url: "https://[YOUR-DOMAIN].com",
+  url: "https://ifeenergy.com",
   description:
     "Solar power stations and systems for homes, schools, businesses and the communities the grid left behind. Woman-led, youth-led Nigerian solar engineering.",
-  phone: "[PHONE NUMBER]",
-  email: "[EMAIL ADDRESS]",
+  phone: "+234 903 477 4146",
+  email: "support@ifeenergy.com",
+  hours: "Monday–Friday, 8:30–17:00",
   /** International format, digits only, e.g. 2348012345678 */
-  whatsapp: "[WHATSAPP_NUMBER]",
+  whatsapp: "2349034774146",
   socials: {
     instagram: "[INSTAGRAM URL]",
     linkedin: "[LINKEDIN URL]",

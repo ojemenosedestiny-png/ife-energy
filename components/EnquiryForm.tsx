@@ -72,7 +72,7 @@ export default function EnquiryForm({
           <WhatsAppGlyph width={20} height={20} /> {submitLabel}
         </button>
         <p role="status" className={`text-[13.5px] font-medium ${dark ? "text-white/60" : "text-muted"}`}>
-          {sent ? "WhatsApp opened with your details. Just press send." : "We reply within [RESPONSE TIME]."}
+          {sent ? "WhatsApp opened with your details. Just press send." : "We reply Monday–Friday, 8:30–17:00."}
         </p>
       </div>
     </form>

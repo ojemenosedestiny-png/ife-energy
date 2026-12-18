@@ -22,9 +22,9 @@ const partnerTypes = [
 
 export default function ContactPage() {
   const channels = [
-    { icon: WhatsAppGlyph, label: "WhatsApp", value: "Chat with an engineer", href: whatsappLink(), tone: "bg-[#25D366] text-white", external: true },
-    { icon: PhoneIcon, label: "Call us", value: site.phone, href: `tel:${site.phone}`, tone: "bg-sun text-ink" },
-    { icon: MailIcon, label: "Email", value: site.email, href: `mailto:${site.email}`, tone: "bg-sky text-white" },
+    { icon: WhatsAppGlyph, label: "WhatsApp", value: site.phone, href: whatsappLink(), tone: "bg-[#25D366] text-white", external: true },
+    { icon: PhoneIcon, label: "Call us", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}`, tone: "bg-sun text-ink" },
+    { icon: MailIcon, label: "General enquiries", value: site.email, href: `mailto:${site.email}`, tone: "bg-sky text-white" },
     { icon: PinIcon, label: "Visit", value: "[OFFICE ADDRESS]", tone: "bg-navy text-sun-yellow" },
   ];
 
@@ -82,7 +82,7 @@ export default function ContactPage() {
             <dl className="mt-8 space-y-4 border-t border-line pt-8">
               <div>
                 <dt className="text-[13px] font-bold uppercase tracking-[0.1em] text-muted">Opening hours</dt>
-                <dd className="mt-1 text-[16px] font-bold">[OPENING HOURS]</dd>
+                <dd className="mt-1 text-[16px] font-bold">{site.hours}</dd>
               </div>
               <div>
                 <dt className="text-[13px] font-bold uppercase tracking-[0.1em] text-muted">Installation coverage</dt>

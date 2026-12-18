@@ -25,7 +25,7 @@ export default function Footer() {
             Woman-led, youth-led solar engineering from Nigeria. {site.tagline}
           </p>
           <div className="mt-6 space-y-2 text-sm text-white/70">
-            <a href={`tel:${site.phone}`} className="flex items-center gap-2 hover:text-white">
+            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 hover:text-white">
               <PhoneIcon width={16} height={16} /> {site.phone}
             </a>
             <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-white">

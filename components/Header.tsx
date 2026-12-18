@@ -36,7 +36,7 @@ export default function Header() {
             <TruckIcon width={15} height={15} className="shrink-0" />
             Nationwide delivery across Nigeria
           </p>
-          <a href={`tel:${site.phone}`} className="hidden items-center gap-2 hover:underline sm:flex">
+          <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hidden items-center gap-2 hover:underline sm:flex">
             <PhoneIcon width={14} height={14} />
             Talk to an engineer: {site.phone}
           </a>
@@ -150,7 +150,7 @@ export default function Header() {
                   </li>
                 </ul>
               </nav>
-              <a href={`tel:${site.phone}`} className="mt-4 flex items-center gap-2 rounded-2xl bg-warm p-4 text-sm">
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="mt-4 flex items-center gap-2 rounded-2xl bg-warm p-4 text-sm">
                 <PhoneIcon width={18} height={18} /> Talk to an engineer: {site.phone}
               </a>
             </motion.div>
