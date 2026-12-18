@@ -53,7 +53,7 @@ export default function NewsletterForm({
         required
         autoComplete="email"
         placeholder="Enter your email address"
-        className={`h-[52px] min-w-0 flex-1 rounded-xl px-4 text-[15px] font-medium outline-none transition ${input}`}
+        className={`h-[52px] min-w-0 shrink-0 sm:flex-1 rounded-xl px-4 text-[15px] font-medium outline-none transition ${input}`}
       />
       <button type="submit" className={`h-[52px] shrink-0 rounded-xl px-7 text-[15px] font-bold transition active:scale-[0.98] ${button}`}>
         Subscribe
