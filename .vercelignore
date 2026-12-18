@@ -1,0 +1,7 @@
+node_modules
+.next
+_source-images
+.playwright-cli
+.env*
+!.env.example
+*.log
