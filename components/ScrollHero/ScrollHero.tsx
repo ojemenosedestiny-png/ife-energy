@@ -214,6 +214,12 @@ export default function ScrollHero() {
               sizes="(min-width: 768px) 60vh, 100vw"
               className="sh-photo-img object-cover sh-photo-mask"
             />
+            {/* Morning: the sun rising behind the roof ridge; replays each time Morning is chosen */}
+            <div aria-hidden className="sh-day pointer-events-none absolute left-[52%] top-[23%] h-0 w-0 mix-blend-screen">
+              <div key={mode} className="sh-sunrise absolute left-0 top-0">
+                <div className="sh-sunbody relative h-[78vw] w-[78vw] md:h-[62vh] md:w-[62vh]" />
+              </div>
+            </div>
             {/* Morning: golden wash + a light band sweeping across the charging panels */}
             <div aria-hidden className="sh-day sh-daywash pointer-events-none absolute inset-0 mix-blend-screen sh-photo-mask" />
             <div

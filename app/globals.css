@@ -270,3 +270,30 @@
 @media (prefers-reduced-motion: reduce) {
   .sky-photo { animation: none; }
 }
+
+/* ── Sun rising behind the house (Morning) ───────────── */
+.sh-sunrise { animation: sh-rise 3.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes sh-rise {
+  from { transform: translate(-50%, 10%) scale(0.75); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.sh-sunbody {
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, #fffdf2 0 6%, rgb(255 240 190 / 0.95) 9%, rgb(255 205 110 / 0.6) 18%, rgb(255 160 60 / 0.25) 36%, rgb(255 130 40 / 0.08) 55%, transparent 70%);
+  animation: sh-sunpulse 6s ease-in-out 3.2s infinite;
+}
+.sh-sunbody::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(from 0deg, rgb(255 230 170 / 0.22) 0deg 3deg, transparent 3deg 15deg);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 8%, black 18%, transparent 70%);
+  mask-image: radial-gradient(closest-side, transparent 8%, black 18%, transparent 70%);
+  animation: sh-rays 90s linear infinite;
+}
+@keyframes sh-sunpulse { 50% { transform: scale(1.05); filter: brightness(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .sh-sunrise { animation: none; transform: translate(-50%, -50%); }
+  .sh-sunbody, .sh-sunbody::after { animation: none; }
+}
