@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import StationLayers, { EXPLODE, EXPLODE_ROT, LAYER_LABELS, type LayerKey } from "./StationLayers";
 import CellShimmer from "./CellShimmer";
+import Sky from "./Sky";
 import { MoonIcon, SunIcon } from "../Icons";
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
@@ -197,30 +198,27 @@ export default function ScrollHero() {
   }, [ready]);
 
   return (
-    <section ref={root} aria-label="Ifé Energy: from sunlight to stored power" data-mode={mode} className="relative h-[300vh] bg-[#0d0a07] md:h-[500vh]">
+    <section ref={root} aria-label="Ifé Energy: from sunlight to stored power" data-mode={mode} className="relative h-[300vh] bg-navy-deep md:h-[500vh]">
       <div className="sh-stage sticky top-0 h-[100svh] w-full overflow-hidden">
-        {/* Scenes 1–2: the solar home at dusk */}
+        {/* Scenes 1–2: the solar home under a blue sky */}
         <div className={`sh-world absolute inset-0 will-change-transform transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}>
-          {/* blurred copy fills the wide desktop stage */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/house-solar-blur.webp" alt="" aria-hidden className="absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-70 md:block" />
-          <div aria-hidden className="absolute inset-0 hidden bg-[#0d0a07]/45 md:block" />
+          <Sky />
           {/* Morning: sun flare and slow light rays from the top right */}
           <div aria-hidden className="sh-day sh-sunflare pointer-events-none absolute -right-[15%] -top-[25%] h-[90vh] w-[90vh] rounded-full mix-blend-screen" />
           <div aria-hidden className="sh-day sh-dayrays pointer-events-none absolute -right-[30%] -top-[40%] h-[140vh] w-[140vh] mix-blend-screen" />
           {/* Night: stars over the sky */}
           <div aria-hidden className="sh-night sh-stars pointer-events-none absolute inset-x-0 top-0 h-[45%]" />
-          <div className="sh-photo absolute inset-0 md:inset-y-0 md:left-auto md:right-[4%] md:aspect-[640/1138] md:h-full lg:right-[8%]">
+          <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:inset-y-0 md:left-auto md:right-[4%] md:aspect-[640/1138] md:h-full lg:right-[8%]">
             <Image
               src="/images/house-solar.webp"
               alt="A modern home at dusk with solar panels on its roof and warm light in every window"
               fill
               priority
               sizes="(min-width: 768px) 60vh, 100vw"
-              className="sh-photo-img object-cover md:[mask-image:linear-gradient(to_right,transparent,black_18%,black_88%,transparent)]"
+              className="sh-photo-img object-cover sh-photo-mask"
             />
             {/* Morning: golden wash + a light band sweeping across the charging panels */}
-            <div aria-hidden className="sh-day sh-daywash pointer-events-none absolute inset-0 mix-blend-screen md:[mask-image:linear-gradient(to_right,transparent,black_18%,black_88%,transparent)]" />
+            <div aria-hidden className="sh-day sh-daywash pointer-events-none absolute inset-0 mix-blend-screen sh-photo-mask" />
             <div
               aria-hidden
               className="sh-day pointer-events-none absolute overflow-hidden mix-blend-screen [mask-image:radial-gradient(closest-side,black_55%,transparent)]"
@@ -229,7 +227,7 @@ export default function ScrollHero() {
               <span className="sh-panelsweep absolute inset-y-0 -left-1/2 w-1/3" />
             </div>
             {/* Night: deep blue calm + warm windows */}
-            <div aria-hidden className="sh-night sh-nightwash pointer-events-none absolute inset-0 md:[mask-image:linear-gradient(to_right,transparent,black_18%,black_88%,transparent)]" />
+            <div aria-hidden className="sh-night sh-nightwash pointer-events-none absolute inset-0 sh-photo-mask" />
             <div aria-hidden className="sh-night sh-windows pointer-events-none absolute inset-x-[5%] bottom-[18%] top-[48%] mix-blend-screen" />
             {/* warm glow over the roof panels */}
             <div
@@ -246,7 +244,7 @@ export default function ScrollHero() {
             />
           </div>
           {/* shade behind the headline */}
-          <div aria-hidden className="sh-shade absolute inset-0 bg-[linear-gradient(to_bottom,rgb(8_6_4/0.85),rgb(8_6_4/0.35)_45%,transparent_70%)] md:bg-[linear-gradient(to_right,rgb(8_6_4/0.9),rgb(8_6_4/0.55)_40%,transparent_65%)]" />
+          <div aria-hidden className="sh-shade absolute inset-0 bg-[linear-gradient(to_bottom,rgb(4_24_70/0.6),rgb(4_24_70/0.3)_45%,transparent_62%)] md:bg-[linear-gradient(to_right,rgb(4_24_70/0.55),rgb(4_24_70/0.25)_40%,transparent_62%)]" />
         </div>
 
         {/* Black studio */}
@@ -323,7 +321,7 @@ export default function ScrollHero() {
         </ol>
 
         {/* Scene 1 copy */}
-        <div className="sh-s1 absolute inset-x-0 top-0 pt-24 md:inset-y-0 md:flex md:items-center md:pt-24">
+        <div className="sh-s1 absolute inset-x-0 top-0 pt-24 [text-shadow:0_2px_18px_rgb(4_24_70/0.45)] md:inset-y-0 md:flex md:items-center md:pt-24">
           <div className="container-x">
             <div className="max-w-[560px]">
               <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-sun-yellow">Energy Always &amp; Everywhere</p>
