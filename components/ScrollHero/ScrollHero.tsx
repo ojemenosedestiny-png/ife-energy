@@ -16,8 +16,8 @@ gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /** House photo (portrait) and the centre of its roof panels, as fractions of the image. */
-const PHOTO = { w: 640, h: 1138 };
-const PANELS = { fx: 0.53, fy: 0.415 };
+const PHOTO = { w: 736, h: 1318 };
+const PANELS = { fx: 0.605, fy: 0.529 };
 
 /** Energy line path (scene 4), in a 1000×600 stage-covering viewBox. */
 const LINE = "M 1060 60 C 880 30, 780 230, 620 190 S 300 60, 190 230 S 250 330, 345 300";
@@ -205,52 +205,62 @@ export default function ScrollHero() {
           <Sky />
           {/* Night: stars over the sky */}
           <div aria-hidden className="sh-night sh-stars pointer-events-none absolute inset-x-0 top-0 h-[45%]" />
-          {/* Morning: the sun rising into the open sky; replays each time Morning is chosen */}
-          <div aria-hidden className="sh-day pointer-events-none absolute left-[82%] top-[42%] h-0 w-0 mix-blend-screen md:left-[84%] md:top-[20%]">
+          {/* Desktop: the photo's land, continued to both edges below the horizon */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-[42%] hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%)] md:block">
+            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,#8a9a86,#62724f_22%,#4d5e3f_55%,#2f3b2b)]" />
+            <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,#141f33,#0d1524_30%,#070b14)]" />
+          </div>
+          {/* Morning: the sun rises where the moon hangs at night; replays each time Morning is chosen */}
+          <div aria-hidden className="sh-day pointer-events-none absolute left-[82%] top-[42%] h-0 w-0 mix-blend-screen md:left-[calc(50%+11.5svh)] md:top-[20.6%]">
             <div key={mode} className="sh-sunrise absolute left-0 top-0">
               <div className="sh-sunbody relative h-[56vw] w-[56vw] md:h-[42vh] md:w-[42vh]" />
             </div>
           </div>
-          <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-[calc(50%-25.3svh)] md:right-auto md:top-[19%] md:h-[90svh] md:w-[50.6svh]">
+          <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-[calc(50%-25.69svh)] md:right-auto md:top-[8%] md:h-[92svh] md:w-[51.37svh]">
+            {/* The same home by day and by night */}
             <Image
-              src="/images/house-solar.webp"
-              alt="A modern home at dusk with solar panels on its roof and warm light in every window"
+              src="/images/house-day-v2.webp"
+              alt="A timber home with solar panels on its roof under a bright blue sky, mountains behind"
               fill
               priority
-              sizes="(min-width: 768px) 60vh, 100vw"
-              className="sh-photo-img object-cover sh-photo-mask"
+              sizes="(min-width: 768px) 52vh, 100vw"
+              className="sh-day object-cover sh-photo-mask"
             />
-            {/* Morning: golden wash + a light band sweeping across the charging panels */}
-            <div aria-hidden className="sh-day sh-daywash pointer-events-none absolute inset-0 mix-blend-screen sh-photo-mask" />
+            <Image
+              src="/images/house-night.webp"
+              alt="The same timber home at night under the moon and stars, warm light in every window"
+              fill
+              priority
+              sizes="(min-width: 768px) 52vh, 100vw"
+              className="sh-night object-cover sh-photo-mask"
+            />
+            {/* Morning: a light band sweeping across the charging panels */}
             <div
               aria-hidden
               className="sh-day pointer-events-none absolute overflow-hidden mix-blend-screen [mask-image:radial-gradient(closest-side,black_55%,transparent)]"
-              style={{ left: `${PANELS.fx * 100 - 36}%`, top: `${PANELS.fy * 100 - 14}%`, width: "72%", height: "28%" }}
+              style={{ left: `${PANELS.fx * 100 - 26}%`, top: `${PANELS.fy * 100 - 6}%`, width: "52%", height: "12%" }}
             >
               <span className="sh-panelsweep absolute inset-y-0 -left-1/2 w-1/3" />
             </div>
-            {/* Night: deep blue calm + warm windows */}
-            <div aria-hidden className="sh-night sh-nightwash pointer-events-none absolute inset-0 sh-photo-mask" />
-            <div aria-hidden className="sh-night sh-windows pointer-events-none absolute inset-x-[5%] bottom-[18%] top-[48%] mix-blend-screen" />
             {/* warm glow over the roof panels */}
             <div
               aria-hidden
               className="sh-panelglow pointer-events-none absolute mix-blend-screen"
               style={{
                 opacity: 0,
-                left: `${PANELS.fx * 100 - 38}%`,
-                top: `${PANELS.fy * 100 - 16}%`,
-                width: "76%",
-                height: "32%",
+                left: `${PANELS.fx * 100 - 28}%`,
+                top: `${PANELS.fy * 100 - 8}%`,
+                width: "56%",
+                height: "16%",
                 background: "radial-gradient(closest-side, rgb(255 184 0 / 0.55), rgb(255 106 0 / 0.18) 60%, transparent)",
               }}
             />
           </div>
           {/* shade behind the headline */}
           <div aria-hidden className="sh-shade absolute inset-0">
-            <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_30_88/0.72),rgb(5_30_88/0.4)_45%,transparent_64%)] md:bg-[radial-gradient(ellipse_62%_46%_at_50%_22%,rgb(5_30_88/0.72),rgb(5_30_88/0.32)_62%,transparent)]" />
+            <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_30_88/0.72),rgb(5_30_88/0.4)_45%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(5_30_88/0.72),rgb(5_30_88/0.35)_30%,transparent_42%)]" />
             {/* Morning: a bright haze behind the navy headline */}
-            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.85),rgb(238_246_255/0.6)_44%,transparent_64%)] md:bg-[radial-gradient(ellipse_62%_46%_at_50%_22%,rgb(255_255_255/0.78),rgb(236_245_255/0.4)_62%,transparent)]" />
+            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.85),rgb(238_246_255/0.6)_44%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(255_255_255/0.8),rgb(236_245_255/0.5)_28%,transparent_42%)]" />
           </div>
         </div>
 
@@ -328,23 +338,25 @@ export default function ScrollHero() {
         </ol>
 
         {/* Scene 1 copy */}
-        <div className="sh-s1 absolute inset-x-0 top-0 pt-24 [text-shadow:0_2px_18px_rgb(4_24_70/0.45)] md:pt-10 md:text-center">
-          <div className="container-x">
-            <div className="max-w-[560px] md:mx-auto md:max-w-[1000px]">
+        <div className="sh-s1 absolute inset-x-0 top-0 pt-24 [text-shadow:0_2px_18px_rgb(4_24_70/0.45)] md:inset-y-0 md:flex md:items-center md:pt-24">
+          <div className="container-x md:flex md:items-center md:justify-between md:gap-8">
+            <div className="max-w-[560px] md:max-w-[290px] lg:max-w-[400px]">
               <p className="sh-eyebrow text-[13px] font-bold uppercase tracking-[0.12em] text-sun-yellow">Energy Always &amp; Everywhere</p>
-              <h1 className="sh-h1 mt-3 text-[44px] font-bold leading-[0.98] text-white sm:text-[60px] md:text-[54px] lg:text-[68px]">Solar energy, by <span className="sh-accent">design.</span></h1>
-              <p className="sh-lead mt-5 max-w-[460px] text-[17px] md:mx-auto md:mt-4 md:max-w-[560px] font-semibold leading-relaxed text-white/80 md:text-lg">
+              <h1 className="sh-h1 mt-3 text-[44px] font-bold leading-[0.98] text-white sm:text-[60px] md:text-[44px] lg:text-[56px]">Solar energy, by <span className="sh-accent">design.</span></h1>
+              <p className="sh-lead mt-5 max-w-[460px] text-[17px] md:max-w-[360px] font-semibold leading-relaxed text-white/80 md:text-lg">
                 Solar power stations and systems for homes, schools, businesses and the communities the grid left behind.
               </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row md:mt-6 md:justify-center">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
                 <Link href="/shop?category=power-stations" className={btnPrimary}>Shop Power Stations</Link>
                 <Link href="/solutions" className={`${btnOutline} sh-ghost`}>Get a Solar Plan</Link>
               </div>
-              <DayNight mode={mode} setMode={setMode} />
+              <DayNight mode={mode} setMode={setMode} className="mt-6 flex flex-wrap items-center gap-3 md:hidden" />
               <p className="sh-hint mt-6 hidden items-center gap-2 text-sm font-semibold text-white/60">
                 <span className="inline-block h-6 w-[2px] animate-pulse rounded-full bg-white/50" /> Scroll to see how it works
               </p>
             </div>
+            {/* Desktop: the switch sits to the right of the house */}
+            <DayNight mode={mode} setMode={setMode} className="hidden shrink-0 flex-col items-end gap-3 md:flex" />
           </div>
         </div>
 
@@ -371,10 +383,10 @@ export default function ScrollHero() {
 }
 
 /** Morning / Night switch with a live status chip: panels charging by day, running on stored sun at night. */
-function DayNight({ mode, setMode }: { mode: "day" | "night"; setMode: (m: "day" | "night") => void }) {
+function DayNight({ mode, setMode, className }: { mode: "day" | "night"; setMode: (m: "day" | "night") => void; className: string }) {
   const day = mode === "day";
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-5 md:justify-center">
+    <div className={className}>
       <div role="radiogroup" aria-label="Time of day" className="sh-toggle relative flex rounded-full border border-white/20 bg-black/30 p-1 backdrop-blur-md">
         <span
           aria-hidden

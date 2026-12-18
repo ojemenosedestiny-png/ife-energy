@@ -22,7 +22,7 @@ export default function Sky() {
         <Image src="/images/sky-clouds.webp" alt="" fill sizes="110vw" className="object-cover object-[50%_60%]" />
       </div>
       <div className="sh-night absolute inset-0 bg-[linear-gradient(180deg,rgb(3_10_34/0.7),rgb(8_24_70/0.35)_55%,rgb(20_30_80/0.25))]" />
-      <div className="sh-night sh-moon absolute right-[12%] top-[10%] h-14 w-14 rounded-full md:right-[14%] md:top-[14%] md:h-20 md:w-20" />
+      <div className="sh-night sh-moon absolute right-[12%] top-[10%] h-14 w-14 rounded-full md:hidden" />
     </div>
   );
 }
