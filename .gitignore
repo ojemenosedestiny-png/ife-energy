@@ -11,3 +11,6 @@ _source-images
 !.env.example
 .playwright-cli
 *.log
+
+.vercel
+.env*
