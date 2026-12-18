@@ -15,9 +15,11 @@ gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-/** House photo (portrait) and the centre of its roof panels, as fractions of the image. */
-const PHOTO = { w: 736, h: 1318 };
+/** Hero photos and the centre of their roof panels, as fractions of the image. */
+const PHOTO = { w: 736, h: 1318 }; // night: the cabin under the moon
 const PANELS = { fx: 0.605, fy: 0.529 };
+const PHOTO_DAY = { w: 1200, h: 1500 }; // morning: the rooftop array and the sun's path
+const PANELS_DAY = { fx: 0.55, fy: 0.56 };
 
 /** Energy line path (scene 4), in a 1000×600 stage-covering viewBox. */
 const LINE = "M 1060 60 C 880 30, 780 230, 620 190 S 300 60, 190 230 S 250 330, 345 300";
@@ -32,6 +34,7 @@ export default function ScrollHero() {
   const shimmerActive = useRef(false);
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState<"day" | "night">("day");
+  const setOriginRef = useRef<() => void>(() => {});
 
   useIsoLayoutEffect(() => {
     // Start on the visitor's own time of day: morning 6am–6pm, night otherwise.
@@ -62,17 +65,20 @@ export default function ScrollHero() {
         const bars = q(".sh-bar") as HTMLElement[];
         const m = isDesktop ? 1 : 0.5;
 
-        // Zoom origin = the roof panels, mapped through the photo's object-cover fit.
-        const photo = q(".sh-photo")[0] as HTMLElement;
+        // Zoom origin = the roof panels of the photo on show, mapped through its object-cover fit.
         const setOrigin = () => {
+          const day = root.current?.dataset.mode === "day";
+          const photo = q(day ? ".sh-photo-day" : ".sh-photo")[0] as HTMLElement;
+          const P = day ? PHOTO_DAY : PHOTO, F = day ? PANELS_DAY : PANELS;
           const w = photo.offsetWidth, h = photo.offsetHeight;
-          const s = Math.max(w / PHOTO.w, h / PHOTO.h);
-          const ox = (w - PHOTO.w * s) / 2, oy = (h - PHOTO.h * s) / 2;
+          const s = Math.max(w / P.w, h / P.h);
+          const ox = (w - P.w * s) / 2, oy = (h - P.h * s) / 2;
           gsap.set(world, {
-            transformOrigin: `${photo.offsetLeft + ox + PANELS.fx * PHOTO.w * s}px ${photo.offsetTop + oy + PANELS.fy * PHOTO.h * s}px`,
+            transformOrigin: `${photo.offsetLeft + ox + F.fx * P.w * s}px ${photo.offsetTop + oy + F.fy * P.h * s}px`,
           });
         };
         setOrigin();
+        setOriginRef.current = setOrigin;
         ScrollTrigger.addEventListener("refreshInit", setOrigin);
 
         // Thin lines from each layer to its label (desktop only).
@@ -197,6 +203,11 @@ export default function ScrollHero() {
     return () => mm.revert();
   }, [ready]);
 
+  // Re-aim the zoom when the photo changes with Morning / Night.
+  useEffect(() => {
+    setOriginRef.current();
+  }, [mode]);
+
   return (
     <section ref={root} aria-label="Ifé Energy: from sunlight to stored power" data-mode={mode} className="relative h-[300vh] bg-navy-deep md:h-[500vh]">
       <div className="sh-stage sticky top-0 h-[100svh] w-full overflow-hidden">
@@ -207,41 +218,53 @@ export default function ScrollHero() {
           <div aria-hidden className="sh-night sh-stars pointer-events-none absolute inset-x-0 top-0 h-[45%]" />
           {/* Desktop: the photo's land, continued to both edges below the horizon */}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-[42%] hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%)] md:block">
-            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,#b9c6b4,#9aab84_22%,#82956a_55%,#6a7b53)]" />
             <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,#141f33,#0d1524_30%,#070b14)]" />
           </div>
-          {/* Morning: the sun rises where the moon hangs at night; replays each time Morning is chosen */}
-          <div aria-hidden className="sh-day pointer-events-none absolute left-[82%] top-[42%] h-0 w-0 mix-blend-screen md:left-[calc(50%+14.4svh)] md:top-[8.8%]">
-            <div key={mode} className="sh-sunrise absolute left-0 top-0">
-              <div className="sh-sunbody relative h-[56vw] w-[56vw] md:h-[42vh] md:w-[42vh]" />
-            </div>
+          {/* Morning: the rooftop photo's own sky and light, continued to the left edge */}
+          <div aria-hidden className="sh-day pointer-events-none absolute inset-0">
+            <Image src="/images/rooftop-fill.webp" alt="" fill sizes="10vw" className="object-fill" />
           </div>
-          <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-[calc(50%-32.1svh)] md:right-auto md:top-[-7%] md:h-[115svh] md:w-[64.2svh]">
-            {/* The same home by day and by night */}
+          {/* Morning: rooftop array charging along the sun's path */}
+          <div className="sh-day sh-photo-day absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-auto md:right-0 md:top-[-8%] md:h-[115svh] md:w-[92svh]">
             <Image
-              src="/images/house-day-v2.webp"
-              alt="A timber home with solar panels on its roof under a bright blue sky, mountains behind"
+              src="/images/rooftop-day.webp"
+              alt="Solar panels on a flat rooftop at sunrise, with the sun's path across the sky drawn above"
               fill
               priority
-              sizes="(min-width: 768px) 66vh, 100vw"
-              className="sh-day object-cover sh-photo-mask"
+              sizes="(min-width: 768px) 92vh, 100vw"
+              className="object-cover sh-photo-mask"
             />
-            <Image
-              src="/images/house-night.webp"
-              alt="The same timber home at night under the moon and stars, warm light in every window"
-              fill
-              priority
-              sizes="(min-width: 768px) 66vh, 100vw"
-              className="sh-night object-cover sh-photo-mask"
-            />
-            {/* Morning: a light band sweeping across the charging panels */}
+            {/* a light band sweeping across the charging panels */}
             <div
               aria-hidden
-              className="sh-day pointer-events-none absolute overflow-hidden mix-blend-screen [mask-image:radial-gradient(closest-side,black_55%,transparent)]"
-              style={{ left: `${PANELS.fx * 100 - 26}%`, top: `${PANELS.fy * 100 - 6}%`, width: "52%", height: "12%" }}
+              className="pointer-events-none absolute overflow-hidden mix-blend-screen [mask-image:radial-gradient(closest-side,black_55%,transparent)]"
+              style={{ left: `${PANELS_DAY.fx * 100 - 40}%`, top: `${PANELS_DAY.fy * 100 - 16}%`, width: "80%", height: "32%" }}
             >
               <span className="sh-panelsweep absolute inset-y-0 -left-1/2 w-1/3" />
             </div>
+            <div
+              aria-hidden
+              className="sh-panelglow pointer-events-none absolute mix-blend-screen"
+              style={{
+                opacity: 0,
+                left: `${PANELS_DAY.fx * 100 - 40}%`,
+                top: `${PANELS_DAY.fy * 100 - 18}%`,
+                width: "80%",
+                height: "36%",
+                background: "radial-gradient(closest-side, rgb(255 184 0 / 0.5), rgb(255 106 0 / 0.16) 60%, transparent)",
+              }}
+            />
+          </div>
+          {/* Night: the cabin under the moon */}
+          <div className="sh-night sh-photo absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-auto md:right-0 md:top-[-12.6%] md:h-[128svh] md:w-[71.5svh]">
+            <Image
+              src="/images/house-night.webp"
+              alt="A timber home at night under the moon and stars, solar panels on the roof and warm light in every window"
+              fill
+              priority
+              sizes="(min-width: 768px) 72vh, 100vw"
+              className="object-cover sh-photo-mask"
+            />
             {/* warm glow over the roof panels */}
             <div
               aria-hidden
@@ -350,13 +373,11 @@ export default function ScrollHero() {
                 <Link href="/shop?category=power-stations" className={btnPrimary}>Shop Power Stations</Link>
                 <Link href="/solutions" className={`${btnOutline} sh-ghost`}>Get a Solar Plan</Link>
               </div>
-              <DayNight mode={mode} setMode={setMode} className="mt-6 flex flex-wrap items-center gap-3 md:hidden" />
+              <DayNight mode={mode} setMode={setMode} className="mt-6 flex flex-wrap items-center gap-3 md:mt-8" />
               <p className="sh-hint mt-6 hidden items-center gap-2 text-sm font-semibold text-white/60">
                 <span className="inline-block h-6 w-[2px] animate-pulse rounded-full bg-white/50" /> Scroll to see how it works
               </p>
             </div>
-            {/* Desktop: the switch sits to the right of the house */}
-            <DayNight mode={mode} setMode={setMode} className="hidden shrink-0 flex-col items-end gap-3 md:flex" />
           </div>
         </div>
 
