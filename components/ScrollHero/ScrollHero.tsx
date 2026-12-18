@@ -205,7 +205,13 @@ export default function ScrollHero() {
           <Sky />
           {/* Night: stars over the sky */}
           <div aria-hidden className="sh-night sh-stars pointer-events-none absolute inset-x-0 top-0 h-[45%]" />
-          <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:inset-y-0 md:left-auto md:right-[4%] md:aspect-[640/1138] md:h-full lg:right-[8%]">
+          {/* Morning: the sun rising into the open sky; replays each time Morning is chosen */}
+          <div aria-hidden className="sh-day pointer-events-none absolute left-[82%] top-[42%] h-0 w-0 mix-blend-screen md:left-[84%] md:top-[20%]">
+            <div key={mode} className="sh-sunrise absolute left-0 top-0">
+              <div className="sh-sunbody relative h-[56vw] w-[56vw] md:h-[42vh] md:w-[42vh]" />
+            </div>
+          </div>
+          <div className="sh-photo absolute inset-x-0 bottom-0 top-[46%] md:bottom-auto md:left-[calc(50%-25.3svh)] md:right-auto md:top-[19%] md:h-[90svh] md:w-[50.6svh]">
             <Image
               src="/images/house-solar.webp"
               alt="A modern home at dusk with solar panels on its roof and warm light in every window"
@@ -214,12 +220,6 @@ export default function ScrollHero() {
               sizes="(min-width: 768px) 60vh, 100vw"
               className="sh-photo-img object-cover sh-photo-mask"
             />
-            {/* Morning: the sun rising behind the roof ridge; replays each time Morning is chosen */}
-            <div aria-hidden className="sh-day pointer-events-none absolute left-[76%] top-[7%] h-0 w-0 mix-blend-screen">
-              <div key={mode} className="sh-sunrise absolute left-0 top-0">
-                <div className="sh-sunbody relative h-[64vw] w-[64vw] md:h-[50vh] md:w-[50vh]" />
-              </div>
-            </div>
             {/* Morning: golden wash + a light band sweeping across the charging panels */}
             <div aria-hidden className="sh-day sh-daywash pointer-events-none absolute inset-0 mix-blend-screen sh-photo-mask" />
             <div
@@ -248,9 +248,9 @@ export default function ScrollHero() {
           </div>
           {/* shade behind the headline */}
           <div aria-hidden className="sh-shade absolute inset-0">
-            <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_30_88/0.72),rgb(5_30_88/0.4)_45%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(5_30_88/0.72),rgb(5_30_88/0.35)_34%,transparent_52%)]" />
+            <div className="sh-night absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_30_88/0.72),rgb(5_30_88/0.4)_45%,transparent_64%)] md:bg-[radial-gradient(ellipse_62%_46%_at_50%_22%,rgb(5_30_88/0.72),rgb(5_30_88/0.32)_62%,transparent)]" />
             {/* Morning: a bright haze behind the navy headline */}
-            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.85),rgb(238_246_255/0.6)_44%,transparent_64%)] md:bg-[linear-gradient(to_right,rgb(255_255_255/0.8),rgb(236_245_255/0.5)_30%,rgb(236_245_255/0.12)_46%,transparent_56%)]" />
+            <div className="sh-day absolute inset-0 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.85),rgb(238_246_255/0.6)_44%,transparent_64%)] md:bg-[radial-gradient(ellipse_62%_46%_at_50%_22%,rgb(255_255_255/0.78),rgb(236_245_255/0.4)_62%,transparent)]" />
           </div>
         </div>
 
@@ -328,20 +328,20 @@ export default function ScrollHero() {
         </ol>
 
         {/* Scene 1 copy */}
-        <div className="sh-s1 absolute inset-x-0 top-0 pt-24 [text-shadow:0_2px_18px_rgb(4_24_70/0.45)] md:inset-y-0 md:flex md:items-center md:pt-24">
+        <div className="sh-s1 absolute inset-x-0 top-0 pt-24 [text-shadow:0_2px_18px_rgb(4_24_70/0.45)] md:pt-10 md:text-center">
           <div className="container-x">
-            <div className="max-w-[560px]">
+            <div className="max-w-[560px] md:mx-auto md:max-w-[1000px]">
               <p className="sh-eyebrow text-[13px] font-bold uppercase tracking-[0.12em] text-sun-yellow">Energy Always &amp; Everywhere</p>
-              <h1 className="sh-h1 mt-3 text-[44px] font-bold leading-[0.98] text-white sm:text-[60px] lg:text-[78px]">Solar energy, by <span className="sh-accent">design.</span></h1>
-              <p className="sh-lead mt-5 max-w-[460px] text-[17px] font-semibold leading-relaxed text-white/80 md:text-lg">
+              <h1 className="sh-h1 mt-3 text-[44px] font-bold leading-[0.98] text-white sm:text-[60px] md:text-[54px] lg:text-[68px]">Solar energy, by <span className="sh-accent">design.</span></h1>
+              <p className="sh-lead mt-5 max-w-[460px] text-[17px] md:mx-auto md:mt-4 md:max-w-[560px] font-semibold leading-relaxed text-white/80 md:text-lg">
                 Solar power stations and systems for homes, schools, businesses and the communities the grid left behind.
               </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row md:mt-6 md:justify-center">
                 <Link href="/shop?category=power-stations" className={btnPrimary}>Shop Power Stations</Link>
                 <Link href="/solutions" className={`${btnOutline} sh-ghost`}>Get a Solar Plan</Link>
               </div>
               <DayNight mode={mode} setMode={setMode} />
-              <p className="sh-hint mt-6 hidden items-center gap-2 text-sm font-semibold text-white/60 md:flex">
+              <p className="sh-hint mt-6 hidden items-center gap-2 text-sm font-semibold text-white/60">
                 <span className="inline-block h-6 w-[2px] animate-pulse rounded-full bg-white/50" /> Scroll to see how it works
               </p>
             </div>
@@ -374,7 +374,7 @@ export default function ScrollHero() {
 function DayNight({ mode, setMode }: { mode: "day" | "night"; setMode: (m: "day" | "night") => void }) {
   const day = mode === "day";
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
+    <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-5 md:justify-center">
       <div role="radiogroup" aria-label="Time of day" className="sh-toggle relative flex rounded-full border border-white/20 bg-black/30 p-1 backdrop-blur-md">
         <span
           aria-hidden
